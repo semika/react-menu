@@ -35,6 +35,7 @@ const AppleLoginCallBack = (response) => {
         })
     };
     try {
+      // 'aws-cognito' is the back end repo
       const response = await fetch('http://localhost:8080/auth/register-user', requestOptions);
       const data = await response.json();
       console.log('User registration success:', data);

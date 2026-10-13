@@ -1,5 +1,6 @@
 import './App.css';
 import items from './data';
+import templateData from './templates';
 import { useEffect, useState } from 'react';
 import GoogleLoginButton from './component/google-login-button/GoogleLoginButton';
 import GoogleLoginCallBack from './component/google-login-callback/GoogleLoginCallBack';
@@ -8,6 +9,7 @@ import AppleLoginButton from './component/apple-login-button/AppleLoginButton';
 import AppleLoginCallBack from './component/apple-login-callback/AppleLoginCallBack';
 
 import WebauthnRegistrationHome from './component/webauthn-registration/WebauthnRegistrationHome';
+import ChallengeConfigForm from './component/challenge-config-form/ChallengeConfigForm';
 
 import Home from './Home';
 import { getToken } from "firebase/messaging";
@@ -28,6 +30,7 @@ import { logEvent } from 'firebase/analytics';
 function App() {
   
   const[menuItems, setMenuItems] = useState(items);
+  const[templates, setTemplates] = useState(templateData);
 
   const filterItems = (category) => {
     if (category === 'all') {
@@ -67,6 +70,8 @@ function App() {
         <Link to="/about">About</Link> |{" "}
         <Link to="/contact">Contact</Link> |{" "}
         <Link to="/webauthn-user-registration-home">WenAuthn Registration</Link> |{" "}
+        <Link to="/challenge-config">Challenge Config</Link>
+        <Link to="/shippo-oauth-redirect/">Shippo OAuth Redirect</Link>
       </nav>
 
       {/* Routes */}
@@ -79,6 +84,8 @@ function App() {
         <Route path="/google-callback" element={<GoogleLoginCallBack />} />
         <Route path="/apple-callback" element={<AppleLoginCallBack/>} />
         <Route path="/webauthn-user-registration-home" element={<WebauthnRegistrationHome/>} />
+        <Route path="/challenge-config" element={<ChallengeConfigForm templates={templates} />} />
+        <Route path='/shippo-oauth-redirect'/>
       </Routes>
     </BrowserRouter>
   );
@@ -93,7 +100,7 @@ async function requestPermission() {
 
   if (permission === "granted") {
     const token = await getToken(messaging, {
-      vapidKey: "BFYaXGDlnUN1W7xiQKPEw6kj4Z63aYg-3jo_RDboHNu1D1sHvYHvdhPzbpf9Wz0vZIUYJquJF6mpiz7li5R7AZE",
+      vapidKey: "BOZ-mYszo-QJaGlN8aoTZTWLgJsyzjr9qH8WkqjrTw0ETT51o-vvQ3XH_GoKSXW7Cj95a2aVXg6J7xZhR261RAE",
     });
 
     //We can send token to server

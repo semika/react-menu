@@ -1,0 +1,788 @@
+/* ==========================================================================
+   ChallengeConfigForm.css
+   Styles for the dynamic challenge/event configuration form.
+   Drop this file next to ChallengeConfigForm.jsx, or merge its rules into
+   your project's existing stylesheet.
+
+   Colors and radii use CSS variables with sensible fallbacks so the form
+   adapts to a design system if one is present, but still looks good
+   standalone.
+   ========================================================================== */
+
+:root {
+  --ccf-color-bg: var(--color-background-primary, #ffffff);
+  --ccf-color-bg-secondary: var(--color-background-secondary, #f5f6f8);
+  --ccf-color-bg-info: var(--color-background-info, #eef4ff);
+  --ccf-color-text: var(--color-text-primary, #1a1d23);
+  --ccf-color-text-secondary: var(--color-text-secondary, #6b7280);
+  --ccf-color-text-info: var(--color-text-info, #2563eb);
+  --ccf-color-text-danger: var(--color-text-danger, #dc2626);
+  --ccf-color-text-success: var(--color-text-success, #16a34a);
+  --ccf-color-border: var(--color-border-tertiary, #d8dade);
+  --ccf-color-border-info: var(--color-border-info, #93c5fd);
+  --ccf-radius: var(--border-radius-md, 8px);
+  --ccf-radius-sm: var(--border-radius-sm, 6px);
+  --ccf-shadow: var(--shadow-md, 0 8px 24px rgba(15, 23, 42, 0.08));
+  --ccf-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --------------------------------------------------------------------- */
+/* Form shell                                                             */
+/* --------------------------------------------------------------------- */
+
+.ccf-form {
+  max-width: 680px;
+  width: 100%;
+  font-family: inherit;
+  color: var(--ccf-color-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ccf-empty-state {
+  padding: 1.5rem;
+  color: var(--ccf-color-text-secondary);
+  font-size: 14px;
+}
+
+/* Test-only auth token panel */
+.ccf-test-auth {
+  margin-bottom: 1.5rem;
+  padding: 12px 14px;
+  border: 1px dashed var(--ccf-color-border);
+  border-radius: var(--ccf-radius-sm);
+  background-color: var(--ccf-color-bg-secondary);
+}
+
+.ccf-test-auth__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ccf-test-auth__badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b45309;
+  background-color: rgba(217, 119, 6, 0.12);
+}
+
+.ccf-test-auth code {
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Generic field layout                                                   */
+/* --------------------------------------------------------------------- */
+
+.ccf-field {
+  margin-bottom: 1.25rem;
+}
+
+.ccf-field__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ccf-color-text);
+}
+
+.ccf-field__label--secondary {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ccf-color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.ccf-field__label--tight {
+  margin-bottom: 4px;
+}
+
+.ccf-required-asterisk {
+  color: var(--ccf-color-text-danger);
+}
+
+.ccf-help-text {
+  font-size: 13px;
+  color: var(--ccf-color-text-secondary);
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.ccf-help-text--tight {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.ccf-error-text {
+  font-size: 12px;
+  color: var(--ccf-color-text-danger);
+  margin: 6px 0 0;
+}
+
+.ccf-error-text--block {
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Inputs, selects, textareas                                             */
+/* --------------------------------------------------------------------- */
+
+.ccf-input,
+.ccf-select,
+.ccf-textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ccf-color-text);
+  background-color: var(--ccf-color-bg);
+  border: 1px solid var(--ccf-color-border);
+  border-radius: var(--ccf-radius-sm);
+  padding: 9px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.ccf-input:hover,
+.ccf-select:hover,
+.ccf-textarea:hover {
+  border-color: var(--ccf-color-border-info);
+}
+
+.ccf-input:focus,
+.ccf-select:focus,
+.ccf-textarea:focus {
+  outline: none;
+  border-color: var(--ccf-color-border-info);
+  box-shadow: var(--ccf-focus-ring);
+}
+
+.ccf-input:disabled,
+.ccf-select:disabled,
+.ccf-textarea:disabled {
+  background-color: var(--ccf-color-bg-secondary);
+  color: var(--ccf-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.ccf-input--full,
+.ccf-select--full {
+  width: 100%;
+}
+
+.ccf-input[type="number"] {
+  min-width: 0;
+}
+
+.ccf-input[type="datetime-local"] {
+  width: 100%;
+}
+
+.ccf-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+}
+
+.ccf-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 32px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Layout helpers                                                         */
+/* --------------------------------------------------------------------- */
+
+.ccf-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.ccf-grid--responsive {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.ccf-section {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ccf-color-border);
+}
+
+.ccf-section--last {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* --------------------------------------------------------------------- */
+/* Checkboxes                                                             */
+/* --------------------------------------------------------------------- */
+
+.ccf-checkbox {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ccf-color-text-info);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ccf-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 13px;
+  user-select: none;
+}
+
+.ccf-checkbox-label--inline {
+  margin-bottom: 0;
+}
+
+.ccf-checkbox-label--disabled {
+  cursor: default;
+  color: var(--ccf-color-text-secondary);
+}
+
+.ccf-checkbox-label--disabled .ccf-checkbox {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ccf-checkbox-text {
+  font-size: 13px;
+  color: var(--ccf-color-text);
+}
+
+/* --------------------------------------------------------------------- */
+/* Pills (toggle buttons for reward type, multi-select options, etc.)    */
+/* --------------------------------------------------------------------- */
+
+.ccf-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ccf-pill-group--spaced {
+  margin-bottom: 14px;
+}
+
+.ccf-pill {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ccf-color-border);
+  background-color: var(--ccf-color-bg);
+  color: var(--ccf-color-text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ccf-pill:hover {
+  border-color: var(--ccf-color-border-info);
+}
+
+.ccf-pill--active {
+  border-color: var(--ccf-color-border-info);
+  background-color: var(--ccf-color-bg-info);
+  color: var(--ccf-color-text-info);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------- */
+/* Fixed (read-only) conditions                                           */
+/* --------------------------------------------------------------------- */
+
+.ccf-fixed-condition-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ccf-fixed-condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--ccf-color-bg-secondary);
+  color: var(--ccf-color-text-secondary);
+}
+
+.ccf-fixed-condition i {
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Condition groups                                                       */
+/* --------------------------------------------------------------------- */
+
+.ccf-condition-group {
+  border: 1px solid var(--ccf-color-border);
+  border-radius: var(--ccf-radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background-color: var(--ccf-color-bg);
+}
+
+.ccf-condition-group__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ccf-condition-group__title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ccf-color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ccf-condition-group__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ccf-condition-group__add {
+  margin-top: 10px;
+  font-size: 13px;
+  width: auto;
+  max-width: 100%;
+}
+
+.ccf-empty-hint {
+  font-size: 12px;
+  color: var(--ccf-color-text-secondary);
+  margin: 4px 0 10px;
+}
+
+/* Individual condition row: [label] [operator] [value] [remove] */
+.ccf-condition-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1.5fr) 32px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.ccf-condition-row__label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ccf-condition-row__field-name {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ccf-condition-row__operator {
+  min-width: 0;
+}
+
+.ccf-condition-row__value {
+  min-width: 0;
+}
+
+.ccf-condition-row__value .ccf-input,
+.ccf-condition-row__value .ccf-select {
+  width: 100%;
+}
+
+.ccf-condition-row__remove-spacer {
+  display: inline-block;
+  width: 28px;
+}
+
+/* Reward cards: select one or more reward types, each with its own fields */
+.ccf-reward-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ccf-reward-card {
+  border: 1px solid var(--ccf-color-border);
+  border-radius: var(--ccf-radius);
+  background-color: var(--ccf-color-bg);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ccf-reward-card--selected {
+  border-color: var(--ccf-color-border-info);
+  background-color: var(--ccf-color-bg-info);
+}
+
+.ccf-reward-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.ccf-reward-card__header .ccf-checkbox {
+  margin-top: 6px;
+}
+
+.ccf-reward-card__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ccf-color-border);
+  border-radius: var(--ccf-radius-sm);
+  background-color: var(--ccf-color-bg);
+  color: var(--ccf-color-text-info);
+}
+
+.ccf-reward-card__icon i {
+  font-size: 16px;
+}
+
+.ccf-reward-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ccf-reward-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ccf-color-text);
+}
+
+.ccf-reward-card__description {
+  font-size: 13px;
+  color: var(--ccf-color-text-secondary);
+}
+
+/* Fields line up under the card title (checkbox 17px + gap + icon 30px + gap) */
+.ccf-reward-card__body {
+  padding: 0 16px 6px 87px;
+  max-width: 420px;
+}
+
+/* BETWEEN on TIME: From / To time pickers */
+.ccf-time-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ccf-time-range .ccf-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.ccf-time-range__separator {
+  font-size: 12px;
+  color: var(--ccf-color-text-secondary);
+}
+
+.ccf-and-divider {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ccf-color-text-secondary);
+  letter-spacing: 0.06em;
+  padding: 2px 0 2px 2px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Badges                                                                 */
+/* --------------------------------------------------------------------- */
+
+.ccf-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ccf-badge--required {
+  color: var(--ccf-color-text-danger);
+  background-color: rgba(220, 38, 38, 0.08);
+}
+
+/* --------------------------------------------------------------------- */
+/* Icon / text buttons                                                    */
+/* --------------------------------------------------------------------- */
+
+.ccf-icon-button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--ccf-color-text-secondary);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ccf-radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ccf-icon-button:hover {
+  background-color: var(--ccf-color-bg-secondary);
+  color: var(--ccf-color-text-danger);
+}
+
+.ccf-icon-button i {
+  font-size: 16px;
+}
+
+.ccf-condition-row__remove {
+  justify-self: center;
+}
+
+.ccf-text-button {
+  font-size: 12px;
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ccf-color-text-secondary);
+  padding: 4px 6px;
+  border-radius: var(--ccf-radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ccf-text-button:hover {
+  background-color: var(--ccf-color-bg-secondary);
+}
+
+.ccf-text-button--danger:hover {
+  color: var(--ccf-color-text-danger);
+}
+
+.ccf-text-button i {
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Store multi-select dropdown                                           */
+/* --------------------------------------------------------------------- */
+
+.ccf-multiselect {
+  position: relative;
+  max-width: 360px;
+  margin-top: 4px;
+}
+
+.ccf-multiselect__trigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 9px 12px;
+  border-radius: var(--ccf-radius-sm);
+  border: 1px solid var(--ccf-color-border);
+  background-color: var(--ccf-color-bg);
+  color: var(--ccf-color-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.ccf-multiselect__trigger:hover {
+  border-color: var(--ccf-color-border-info);
+}
+
+.ccf-multiselect__trigger i {
+  font-size: 16px;
+  color: var(--ccf-color-text-secondary);
+}
+
+.ccf-multiselect__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background-color: var(--ccf-color-bg);
+  border: 1px solid var(--ccf-color-border);
+  border-radius: var(--ccf-radius);
+  box-shadow: var(--ccf-shadow);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.ccf-multiselect__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.1s ease;
+}
+
+.ccf-multiselect__option:hover {
+  background-color: var(--ccf-color-bg-secondary);
+}
+
+.ccf-multiselect__option--all {
+  font-weight: 600;
+  border-bottom: 1px solid var(--ccf-color-border);
+}
+
+/* --------------------------------------------------------------------- */
+/* Submission status                                                      */
+/* --------------------------------------------------------------------- */
+
+.ccf-status {
+  font-size: 13px;
+  margin: 0 0 0.75rem;
+  padding: 8px 12px;
+  border-radius: var(--ccf-radius-sm);
+}
+
+.ccf-status--error {
+  color: var(--ccf-color-text-danger);
+  background-color: rgba(220, 38, 38, 0.08);
+}
+
+.ccf-status--success {
+  color: var(--ccf-color-text-success);
+  background-color: rgba(22, 163, 74, 0.08);
+}
+
+.ccf-conflicts__intro {
+  margin: 0 0 0.25rem;
+}
+
+.ccf-conflicts__list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.ccf-conflicts__item + .ccf-conflicts__item {
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------- */
+/* Actions / buttons                                                      */
+/* --------------------------------------------------------------------- */
+
+.ccf-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ccf-color-border);
+}
+
+.ccf-primary-button,
+.ccf-secondary-button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--ccf-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ccf-primary-button {
+  border: 1px solid var(--ccf-color-text-info);
+  background-color: var(--ccf-color-text-info);
+  color: #ffffff;
+}
+
+.ccf-primary-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.ccf-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ccf-primary-button i {
+  font-size: 16px;
+}
+
+.ccf-secondary-button {
+  border: 1px solid var(--ccf-color-border);
+  background-color: var(--ccf-color-bg);
+  color: var(--ccf-color-text);
+}
+
+.ccf-secondary-button:hover:not(:disabled) {
+  border-color: var(--ccf-color-border-info);
+  background-color: var(--ccf-color-bg-info);
+  color: var(--ccf-color-text-info);
+}
+
+.ccf-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ccf-secondary-button i {
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------- */
+/* Responsive tweaks                                                      */
+/* --------------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .ccf-condition-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ccf-color-border);
+  }
+
+  .ccf-condition-row__remove-spacer {
+    display: none;
+  }
+
+  .ccf-condition-row__remove {
+    justify-self: flex-end;
+    margin-top: -32px;
+  }
+
+  .ccf-grid--responsive {
+    grid-template-columns: 1fr;
+  }
+
+  .ccf-multiselect {
+    max-width: 100%;
+  }
+}
