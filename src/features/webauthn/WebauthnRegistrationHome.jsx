@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {registerFidoUser} from "../../service/registration/register-user";
+import {registerFidoUser} from "./webauthnApi";
 
 
 const DEFAULT_USER_EMAIL = 'johndoe@blabla.org'

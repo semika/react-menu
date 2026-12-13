@@ -1,44 +1,30 @@
-import React from "react";
-import Button from '@mui/material/Button';
-import { useSearchParams } from "react-router-dom";
-const GoogleLoginCallBack = (response) => {
-    const [searchParams, setSearchParams] = useSearchParams();
-    //const auth_code = searchParams.get("code")
-    const userSub = searchParams.get("sub")
-    const firstName = searchParams.get("firstName")
-    const lastName = searchParams.get("lastName")
-    const email = searchParams.get("email")
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { registerSocialUser } from './authApi';
 
-    const userdata = JSON.stringify({
-      userSub: userSub,
-      firstName: firstName,
-      lastName: lastName,
-      email: email  
-    })
+/**
+ * Landing page after the backend has handled the Google/Apple OAuth callback.
+ * The backend redirects here with the user's details as query params,
+ * and we register the user.
+ */
+const SocialLoginCallback = ({ provider }) => {
+  const [searchParams] = useSearchParams();
 
-    // Invoke back end API to exchange auth code for access token
-    // Simple POST request with a JSON body using fetch
-    exchangeToken(userdata); 
-    console.log(userdata);
-    console.log("Registration successful..." + userdata);
-  }
+  const userSub = searchParams.get('sub');
+  const firstName = searchParams.get('firstName');
+  const lastName = searchParams.get('lastName');
+  const email = searchParams.get('email');
 
- const exchangeToken = async (userdata) => {
-    const requestOptions = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(
-        { 
-          code: userdata, 
-          socialLoginProvier: "google"
-        })
-    };
-    try {
-      const response = await fetch('http://localhost:8080/auth/register-user', requestOptions);
-      const data = await response.json();
-      console.log('User registration successful:', data);
-    } catch (error) {
-      console.error('Error registering user', error);
-    }
-  } 
-export default GoogleLoginCallBack;
+  useEffect(() => {
+    const userData = { userSub, firstName, lastName, email };
+    console.log(`${provider} login callback:`, userData);
+
+    registerSocialUser(userData, provider)
+      .then((data) => console.log('User registration successful:', data))
+      .catch((error) => console.error('Error registering user', error));
+  }, [provider, userSub, firstName, lastName, email]);
+
+  return null;
+};
+
+export default SocialLoginCallback;

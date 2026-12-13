@@ -5,11 +5,13 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.3.2",
     "@mui/styled-engine-sc": "^7.3.2",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "axios": "^0.21.1",
     "firebase": "^11.1.0",
     "react": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^18.2.0",
     "react-apple-login": "^1.1.6",
@@ -19,8 +21,7 @@
     "react-scripts": "^5.0.1",
     "react-toastify": "^11.0.2",
     "styled-components": "^6.1.19",
-    "web-vitals": "^2.1.4",
-    "axios": "^0.21.1"
+    "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",

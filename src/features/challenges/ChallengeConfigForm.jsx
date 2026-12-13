@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import "./ChallengeConfigForm.css";
+import { API_BASE_URL, CHALLENGE_ID } from "../../config";
 
 /**
  * ChallengeConfigForm
@@ -70,7 +71,7 @@ const REWARD_FIELD_HINTS = {
   multiplier: "Must be greater than 1, e.g. 1.5 = 50% more points than usual",
 };
 
-const API_ENDPOINT = "http://localhost:8080/v1.0/challenge/45c54b14-15a2-4598-a450-3478147e36f5/definitions";
+const API_ENDPOINT = `${API_BASE_URL}/v1.0/challenge/${CHALLENGE_ID}/definitions`;
 
 // ---------------------------------------------------------------------------
 // Test-only auth token (pasted from Postman, kept in this browser's localStorage)
